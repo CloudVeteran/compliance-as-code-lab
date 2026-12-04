@@ -1,0 +1,20 @@
+# Secrets and credentials
+*.pem
+*.key
+.env
+*credentials*
+credentials
+secrets
+
+# Wazuh installer output includes passwords
+*.tar
+wazuh-install-files.tar
+
+# VM disks and install media
+*.ova
+*.vmdk
+*.vmem
+*.iso
+
+# Local STIG Viewer
+STIGViewer/
