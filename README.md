@@ -42,7 +42,7 @@ Weeks 1 through 3:
 - Ubuntu member server (Ubuntu 24.04) joined to the domain.
 - SIEM server configured to collect logs from both hosts.
 
-OpenSCAP STIG baseline on the Ubuntu member server: 63 pass and 72 fail. Ubuntu member server hardening started on 4 December 2026 and is in progress. The Ubuntu member server lockout screenshots from 8 December 2026 are included in [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/). The 4 December 2026 password batch evidence is not in this repository yet.
+OpenSCAP STIG baseline on the Ubuntu member server: 63 pass and 72 fail. Ubuntu member server hardening started on 4 December 2026 and is in progress. The Ubuntu member server screenshots from the 4 December 2026 password batch and the 8 December 2026 lockout batch are included in [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/).
 
 Domain controller CAT I findings reviewed in STIG Viewer 3.8.1 against the Windows Server 2025 STIG V1R4. Results are in the table below.
 
@@ -95,11 +95,13 @@ The Ubuntu 24.04 member server is scanned with OpenSCAP using the DISA STIG prof
 
 **Baseline:** OpenSCAP DISA STIG profile scan, 14 November 2026: 63 pass, 72 fail, score 50.85%.
 
-**Account and password batch (4 December 2026):** 13 rules configured with OpenSCAP remediation.
+**Account and password batch (4 December 2026):** 13 rules configured with OpenSCAP remediation. Screenshots: [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/).
 
 - Password quality, 8 rules: minlen 15, difok 8, credits -1, with dictcheck and enforcing on.
 - login.defs, 3 rules: PASS_MAX_DAYS 60, PASS_MIN_DAYS 1, UMASK 077.
 - Empty passwords, 2 rules: nullok removed from the common-* PAM files, and PermitEmptyPasswords no.
+
+Note on the nullok screenshot: the search still finds one nullok entry in /etc/pam.d/sssd-shadowutils. That file is outside the common-* PAM files covered by this batch.
 
 **Account lockout batch (8 December 2026):** 7 faillock rules configured. Screenshots: [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/).
 
@@ -164,6 +166,11 @@ compliance-as-code-lab/
         2026-11-15-dc01-openssh-removed.png
     linux/
       ubuntu-member-server/
+        2026-12-04-ubuntu-login-test.png
+        2026-12-04-ubuntu-logindefs.png
+        2026-12-04-ubuntu-nullok.png
+        2026-12-04-ubuntu-pwquality.png
+        2026-12-04-ubuntu-sshd-emptypw.png
         2026-12-08-ubuntu-faillock-enabled.png
         2026-12-08-ubuntu-faillock-conf.png
         2026-12-08-ubuntu-faillock-lockout-test.png
