@@ -42,7 +42,7 @@ Weeks 1 through 3:
 - Ubuntu member server (Ubuntu 24.04) joined to the domain.
 - SIEM server configured to collect logs from both hosts.
 
-OpenSCAP STIG baseline on the Ubuntu member server: 63 pass and 72 fail. Ubuntu member server hardening started on 4 December 2026 and is in progress. Ubuntu member server evidence is not in this repository yet.
+OpenSCAP STIG baseline on the Ubuntu member server: 63 pass and 72 fail. Ubuntu member server hardening started on 4 December 2026 and is in progress. The Ubuntu member server lockout screenshots from 8 December 2026 are included in [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/). The 4 December 2026 password batch evidence is not in this repository yet.
 
 Domain controller CAT I findings reviewed in STIG Viewer 3.8.1 against the Windows Server 2025 STIG V1R4. Results are in the table below.
 
@@ -101,7 +101,7 @@ The Ubuntu 24.04 member server is scanned with OpenSCAP using the DISA STIG prof
 - login.defs, 3 rules: PASS_MAX_DAYS 60, PASS_MIN_DAYS 1, UMASK 077.
 - Empty passwords, 2 rules: nullok removed from the common-* PAM files, and PermitEmptyPasswords no.
 
-**Account lockout batch (8 December 2026):** 7 faillock rules configured.
+**Account lockout batch (8 December 2026):** 7 faillock rules configured. Screenshots: [evidence/linux/ubuntu-member-server/](evidence/linux/ubuntu-member-server/).
 
 - pam_faillock enabled in common-auth and common-account.
 - deny 3: the account locks after 3 failed attempts.
@@ -162,4 +162,9 @@ compliance-as-code-lab/
         2026-11-15-dc01-gpo-link.png
         2026-11-15-dc01-gpo-verify.png
         2026-11-15-dc01-openssh-removed.png
+    linux/
+      ubuntu-member-server/
+        2026-12-08-ubuntu-faillock-enabled.png
+        2026-12-08-ubuntu-faillock-conf.png
+        2026-12-08-ubuntu-faillock-lockout-test.png
 ```
