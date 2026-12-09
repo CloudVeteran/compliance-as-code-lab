@@ -1,3 +1,5 @@
+> Original 6-week build plan, kept as a planning record. Current status is in the [README](../README.md). Some files named in this plan are coaching material and are not in this repository.
+
 # Mini ATO Home Lab: 6-Week Build Plan
 
 Owner: Marlon Garcia
