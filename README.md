@@ -6,12 +6,22 @@ Status as of 8 December 2026.
 
 Built and documented by Marlon Garcia.
 
+## Summary
+
+| | |
+|---|---|
+| **What it is** | Mini ATO-style lab package for a small home lab system: STIG assessment evidence, a POA&M draft, and a NIST SP 800-53 Rev 5 control map. Working lab package, not a production system. |
+| **Skills shown** | STIG assessment, hardening through Group Policy, evidence collection, POA&M and risk acceptance, control mapping to NIST SP 800-53 Rev 5. |
+| **Tools** | STIG Viewer 3.8.1, Windows Server 2025 STIG V1R4, OpenSCAP with the DISA STIG profile, Group Policy, Wazuh all-in-one, VMware Workstation Pro. |
+| **Key results** | Domain controller CAT I (31 rules): Open fell from 12 to 3, Not a Finding rose from 17 to 26, score 89% after hardening. Ubuntu member server: OpenSCAP baseline 63 pass, 72 fail (50.85%); hardening in progress. |
+| **Evidence** | [Control map](docs/control-map.md) · [POA&M draft](docs/poam-draft.md) · [Build plan](docs/build-plan.md) · [Domain controller evidence](evidence/windows/dc01/) |
+
 ## How this maps to GRC work
 
 - **STIG assessment:** Domain controller CAT I findings reviewed in STIG Viewer 3.8.1. Ubuntu member server scanned with OpenSCAP using the DISA STIG profile.
 - **Evidence collection:** Dated scan checklists and screenshots of each change, so each result can be traced back to its evidence.
 - **POA&M and risk acceptance:** POA&M draft records the open CAT I items risk accepted for this non-production lab. The draft is kept unchanged as a dated record, and this README shows the current status.
-- **Control mapping:** `docs/control-map.md` maps the domain controller CAT I rules to NIST SP 800-53 Revision 5 using the official DISA CCI list. AC, IA, and CM are mapped, and AU is next.
+- **Control mapping:** [docs/control-map.md](docs/control-map.md) maps the domain controller CAT I rules to NIST SP 800-53 Revision 5 using the official DISA CCI list. AC, IA, and CM are mapped, and AU is next.
 
 ## Lab inventory
 
@@ -69,7 +79,7 @@ Three CAT I items remain Open and are risk accepted for this non-production lab:
 
 ## POA&M status
 
-`docs/poam-draft.md` is a working draft, kept unchanged in this repository. Its bracketed placeholders are not filled in yet.
+[docs/poam-draft.md](docs/poam-draft.md) is a working draft, kept unchanged in this repository. Its bracketed placeholders are not filled in yet.
 
 The draft still lists POAM-006, POAM-007, and POAM-008 as Open. Those items have since been fixed:
 
@@ -103,7 +113,7 @@ The Ubuntu 24.04 member server is scanned with OpenSCAP using the DISA STIG prof
 
 **Lockout test:** Lockout tested on a throwaway local test user, not on an existing lab account. The test user was locked after 3 failed attempts, and faillock recorded the failures. After an admin reset, the login worked again. The test user was then deleted.
 
-**Control mapping:** `docs/control-map.md` covers the domain controller only, so the Ubuntu member server is not in it yet. The lockout work is a planned AC-7 row, and the password rules are a planned IA-5 row. These will be added when the control map is extended.
+**Control mapping:** [docs/control-map.md](docs/control-map.md) covers the domain controller only, so the Ubuntu member server is not in it yet. The lockout work is a planned AC-7 row, and the password rules are a planned IA-5 row. These will be added when the control map is extended.
 
 **Rescan:** The Ubuntu member server has not been rescanned yet, so there is no after score yet.
 
